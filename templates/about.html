@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - CodeBin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #161b22;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #58a6ff;
+            text-shadow: 0 0 8px rgba(88, 166, 255, 0.4);
+        }
+
+        .navtag a {
+            color: #e6edf3;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navtag a:hover {
+            color: #58a6ff;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: #58a6ff;
+            margin-bottom: 1rem;
+        }
+
+        p, li {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style: disc;
+            margin-left: 1.5rem;
+        }
+
+        footer {
+            background: #161b22;
+            color: #8b949e;
+            text-align: center;
+            padding: 1rem 0;
+            border-top: 1px solid #30363d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CodeBin</h1>
+        <div class="navtag">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <h2>About CodeBin</h2>
+        <p>CodeBin is a lightweight Paste Bin application designed for developers and students to store, share, and manage code snippets securely.</p>
+
+        <h2>Features</h2>
+        <ul>
+            <li>Create and store code snippets (pastes) quickly.</li>
+            <li>Optional password protection for private pastes.</li>
+            <li>Burn after reading – pastes can be automatically deleted after being viewed.</li>
+            <li>Set expiry time for pastes (1 minute, 3 hours, 24 hours, 1 week, 1 month).</li>
+        </ul>
+
+        <h2>Technology Used</h2>
+        <ul>
+            <li>Python & Flask for backend</li>
+            <li>SQLite3 for database</li>
+            <li>HTML, CSS for frontend design</li>
+        </ul>
+    </main>
+
+    <footer>
+        &copy; 2025 CodeBin. All rights reserved.
+    </footer>
+
+</body>
+</html>

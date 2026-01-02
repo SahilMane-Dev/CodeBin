@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codes Clash | Paste your code</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== Header ===== */
+
+        /* header {
+        background: #161b22;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 3rem;
+        border-bottom: 1px solid #30363d;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+        color: #58a6ff;
+      } */
+
+        header {
+            background: #161b22;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #58a6ff;
+            text-shadow: 0 0 8px rgba(88, 166, 255, 0.4);
+        }
+
+        .navtag a {
+            color: #e6edf3;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navtag a:hover {
+            color: #58a6ff;
+
+        }
+
+        .social a {
+            color: #e6edf3;
+            font-size: 1.5rem;
+            margin-left: 1rem;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social a:hover {
+            color: #58a6ff;
+            transform: scale(1.1);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem;
+        }
+        .hidden{
+            display: none;
+        }
+
+        form {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 2rem 2.5rem;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+        }
+
+        h2,
+        h3 {
+            color: #e6edf3;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea,
+        select {
+            width: 100%;
+            background: #0d1117;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            font-family: monospace;
+        }
+
+        textarea {
+            height: 220px;
+            resize: vertical;
+            line-height: 1.4;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 4px #58a6ff50;
+        }
+
+        input:hover,
+        textarea:hover,
+        select:hover {
+            border-color: #58a6ff90;
+        }
+
+
+        label {
+            color: #e6edf3;
+            font-weight: 500;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input {
+            accent-color: #58a6ff;
+        }
+
+        button {
+            background: #238636;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #2ea043;
+        }
+
+        .reset {
+            background: #6e7681;
+            margin-left: 10px;
+        }
+
+        .reset:hover {
+            background: #8b949e;
+        }
+
+        footer {
+            background: #161b22;
+            color: #8b949e;
+            text-align: center;
+            padding: 1rem 0;
+            border-top: 1px solid #30363d;
+            font-size: 0.9rem;
+        }
+        form {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navtag {
+                margin-top: 0.5rem;
+            }
+
+            form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>Code Bin</h1>
+        </div>
+
+        <nav class="navtag">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+
+        <div class="social">
+            <a href="https://github.com/SahilMane-Dev" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sahilmane07" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:psyhilmane@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+        </div>
+    </header>
+
+
+
+    <main>
+        <form action="/" method="POST">
+            <section class="main-container">
+                <h2>Enter Title:</h2>
+                <input type="text" name="title" placeholder="e.g. Practical 1" required />
+
+                <h3>Paste your code here:</h3>
+                <textarea name="content" placeholder="Write or paste your code here..." required></textarea>
+
+                <!-- Language Selection -->
+                <div class="options">
+                    <p>Select your language:</p>
+                    <select name="language">
+                        <option value="">Select here</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="html">HTML</option>
+                        <option value="cpp">C++</option>
+                        <option value="css">CSS</option>
+                        <option value="json">JSON</option>
+                    </select>
+                </div>
+
+                <!-- Expiry Options -->
+                <div class="options">
+                    <label for="expiry_select">Expiry:</label>
+                    <select name="expiry" id="expiry_select" required>
+                        <option value="never">Never</option>
+                        <option value="1m">1 Min</option>
+
+                        <option value="3h">3 Hours</option>
+                        <option value="24h">24 Hours</option>
+                        <option value="1w">1 Week</option>
+                        <option value="1m">1 Month</option>
+                    </select>
+                </div>
+
+                <!-- Password Protection -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="is_password_protected" name="is_password_protected" />
+                    <label for="is_password_protected">Protect with password</label>
+                </div>
+
+                <div id="password_field" class="hidden">
+                    <input type="password" name="password" placeholder="Enter password..." />
+                </div>
+
+                <!-- Burn After Read -->
+                <div class="checkbox-group">
+                    <input type="checkbox" name="burn_after_read" id="burn_after_read" />
+                    <label for="burn_after_read">Burn after reading (delete after first view)</label>
+                </div>
+
+                <button type="submit">+ Paste Code</button>
+                <button type="reset" class="reset">Clear</button>
+            </section>
+        </form>
+    </main>
+
+    <footer>
+        © 2025 CodeBin, Your simple & secure paste viewer.
+    
+    </footer>
+
+    <script>
+        // Toggle password field visibility
+        const checkbox = document.getElementById("is_password_protected");
+        const passwordField = document.getElementById("password_field");
+
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+      passwordField.classList.remove("hidden"); // show
+    } else {
+      passwordField.classList.add("hidden"); // hide
+    }
+        });
+    </script>
+</body>
+
+</html>
